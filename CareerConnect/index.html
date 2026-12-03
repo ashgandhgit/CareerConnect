@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CareerConnect — Verified Government Recruitment & Private Jobs/Internships Portal.">
+  <title>CareerConnect | Government & Private Job Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="CareerConnect home"><span class="brand-mark">CC</span> Career<span>Connect</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <nav id="mainNav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#government" class="nav-link">Government Jobs</a>
+      <a href="#private" class="nav-link">Private &amp; Internships</a>
+      <a href="#dashboard" class="nav-link">My Dashboard</a>
+      <button type="button" class="nav-link nav-btn-link hidden" id="adminNavBtn">Admin</button>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="nav-cta" id="authBtn">Sign in <span>↗</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> VERIFIED OPPORTUNITIES · GOVT &amp; PRIVATE</div>
+        <h1>Real jobs.<br><span>Direct official apply.</span></h1>
+        <p>Discover verified Government recruitment notifications and genuine Private-sector jobs &amp; internships — with clear eligibility, deadlines, and direct links to official portals.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#government">Government Jobs <span>→</span></a>
+          <a class="btn btn-outline-hero" href="#private">Private &amp; Internships <span>↗</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="avatar-stack"><i>G</i><i>P</i><i>I</i><i>+</i></div>
+          <span><b>Zero fake listings</b><br>Every vacancy links to its official recruitment or career portal.</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="floating-card card-top"><span class="mini-icon purple">✦</span><div><b>Official &amp; Verified</b><small>SSC, UPSC, RRB, PSU &amp; Tech</small></div><span class="green-dot"></span></div>
+        <div class="resume-card">
+          <div class="resume-head"><div class="resume-avatar">CC</div><div><b>Two dedicated tracks</b><small>Government · Private</small></div><span class="dots">•••</span></div>
+          <div class="resume-line wide"></div><div class="resume-line medium"></div>
+          <div class="resume-label">DIRECT PORTAL ACCESS</div>
+          <div class="match-row"><div class="match-icon">✓</div><div><b>Verified Source URLs</b><small>Check eligibility &amp; apply officially</small></div></div>
+          <div class="progress"><span></span></div>
+          <div class="resume-footer"><span>Track saved &amp; applied roles</span><b>→</b></div>
+        </div>
+        <div class="floating-card card-bottom"><span class="mini-icon orange">↗</span><div><b>Smart Search &amp; Filters</b><small>By qualification, mode &amp; deadline</small></div></div>
+        <div class="sparkle sparkle-a">✳</div><div class="sparkle sparkle-b">✦</div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div><b>01</b><span>Verified Govt &amp; PSU Notices</span></div>
+      <div><b>02</b><span>Real Private &amp; Internships</span></div>
+      <div><b>03</b><span>Direct Official Portal Apply</span></div>
+      <div class="stats-note">Minimal, fast, and transparent.<br>Built for real job seekers.</div>
+    </section>
+
+    <!-- SECTION A: GOVERNMENT JOBS -->
+    <section class="jobs-section section-wrap" id="government">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">SARKARI &amp; PSU RECRUITMENT</div>
+          <h2>Government Jobs<span>.</span></h2>
+          <p>Central &amp; State Govt, SSC, UPSC, Railways, Banking, Defence &amp; PSU notifications verified against official portals.</p>
+        </div>
+        <div class="job-count"><b id="govCount">0</b><span>open notifications</span></div>
+      </div>
+
+      <div class="search-panel gov-search-panel">
+        <label class="search-field"><span>⌕</span><input id="govSearchInput" type="search" placeholder="Search post, organization, department, or location..."></label>
+        <label class="filter-field"><span>▤</span>
+          <select id="govQualFilter">
+            <option value="">All qualifications</option>
+            <option>10th Pass</option>
+            <option>12th Pass</option>
+            <option>ITI</option>
+            <option>Diploma</option>
+            <option>Graduate</option>
+            <option>Postgraduate</option>
+          </select>
+        </label>
+        <label class="filter-field"><span>⌖</span>
+          <select id="govSortFilter">
+            <option value="latest">Latest Jobs</option>
+            <option value="closing_soon">Closing Soon</option>
+          </select>
+        </label>
+        <button class="btn btn-primary search-btn" id="govSearchBtn">Search</button>
+      </div>
+
+      <div class="jobs-toolbar">
+        <div class="filter-chips" id="govChips">
+          <button class="chip selected" data-category="All">All</button>
+          <button class="chip" data-category="Central / State Government">Central / State</button>
+          <button class="chip" data-category="Railway">Railway</button>
+          <button class="chip" data-category="Banking">Banking</button>
+          <button class="chip" data-category="Defence">Defence</button>
+          <button class="chip" data-category="SSC">SSC</button>
+          <button class="chip" data-category="UPSC">UPSC</button>
+          <button class="chip" data-category="PSU">PSU</button>
+          <button class="chip" data-category="Government Technical Jobs">Technical</button>
+          <button class="chip" data-category="Government Apprenticeships">Apprenticeships</button>
+        </div>
+        <span class="sort-label" id="govSortLabel">Showing verified notices</span>
+      </div>
+
+      <div class="job-grid" id="govGrid"></div>
+      <div class="empty-state hidden" id="govEmptyState">
+        <div>⌕</div>
+        <h3>No matching government vacancies</h3>
+        <p>Try a different keyword, qualification, or category.</p>
+        <button class="btn btn-outline" id="govClearBtn">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- SECTION B: PRIVATE JOBS & INTERNSHIPS -->
+    <section class="jobs-section section-wrap private-section" id="private">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">TECH, CORPORATE &amp; INTERNSHIPS</div>
+          <h2>Private Jobs &amp; Internships<span>.</span></h2>
+          <p>Genuine opportunities from company career pages, permitted job APIs, LinkedIn, Internshala &amp; Unstop.</p>
+        </div>
+        <div class="job-count"><b id="privCount">0</b><span>open opportunities</span></div>
+      </div>
+
+      <div class="search-panel priv-search-panel">
+        <label class="search-field"><span>⌕</span><input id="privSearchInput" type="search" placeholder="Search title, company, skill (Python, SQL...), or location..."></label>
+        <label class="filter-field"><span>▤</span>
+          <select id="privTypeFilter">
+            <option value="">All job types</option>
+            <option>Full-Time</option>
+            <option>Part-Time</option>
+            <option>Internship</option>
+          </select>
+        </label>
+        <label class="filter-field"><span>⌖</span>
+          <select id="privModeFilter">
+            <option value="">All work modes</option>
+            <option>Remote</option>
+            <option>Hybrid</option>
+            <option>On-Site</option>
+          </select>
+        </label>
+        <label class="filter-field"><span>★</span>
+          <select id="privExpFilter">
+            <option value="">All experience</option>
+            <option value="freshers">Freshers</option>
+            <option value="experienced">Experienced</option>
+          </select>
+        </label>
+        <label class="filter-field"><span>⇅</span>
+          <select id="privSortFilter">
+            <option value="latest">Latest Jobs</option>
+            <option value="closing_soon">Closing Soon</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="jobs-toolbar">
+        <div class="filter-chips" id="privChips">
+          <button class="chip selected" data-category="All">All roles</button>
+          <button class="chip" data-category="Software Development">Software Dev</button>
+          <button class="chip" data-category="Data Analyst">Data Analyst</button>
+          <button class="chip" data-category="Data Science">Data Science</button>
+          <button class="chip" data-category="Artificial Intelligence">AI / ML</button>
+          <button class="chip" data-category="Cybersecurity">Cybersecurity</button>
+          <button class="chip" data-category="Full Stack Development">Full Stack</button>
+          <button class="chip" data-category="Digital Marketing">Marketing</button>
+          <button class="chip" data-category="Freshers Jobs">Freshers</button>
+        </div>
+        <span class="sort-label" id="privSortLabel">Showing verified roles</span>
+      </div>
+
+      <div class="job-grid" id="privGrid"></div>
+      <div class="empty-state hidden" id="privEmptyState">
+        <div>⌕</div>
+        <h3>No matching private roles found</h3>
+        <p>Try another keyword or clear your filters.</p>
+        <button class="btn btn-outline" id="privClearBtn">Clear filters</button>
+      </div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard-section" id="dashboard">
+      <div class="section-wrap dashboard-inner">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">YOUR CAREER SPACE</div>
+            <h2>Stay on top of<br>your applications<span>.</span></h2>
+            <p>Track saved vacancies and official portal applications in one place.</p>
+          </div>
+          <div class="dashboard-note" id="dashboardNote">Sign in to sync your saved &amp; applied jobs across devices, or continue as guest (saved locally).</div>
+        </div>
+        <div class="dashboard-grid">
+          <article class="dash-card"><div class="dash-card-top"><span>Saved jobs</span><span class="dash-icon purple">♡</span></div><strong id="savedCount">0</strong><small>Govt &amp; Private bookmarked</small></article>
+          <article class="dash-card"><div class="dash-card-top"><span>Applications tracked</span><span class="dash-icon orange">↗</span></div><strong id="appliedCount">0</strong><small>Official portals visited</small></article>
+          <article class="dash-card"><div class="dash-card-top"><span>Total activity</span><span class="dash-icon green">✦</span></div><strong id="activityCount">0</strong><small>Saved + tracked actions</small></article>
+        </div>
+        <div class="activity-panel">
+          <div class="activity-tabs">
+            <button class="activity-tab active" data-tab="applications">My applications</button>
+            <button class="activity-tab" data-tab="saved">Saved jobs</button>
+          </div>
+          <div id="activityList" class="activity-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">CC</span> Career<span>Connect</span></a>
+    <p>Verified Government Recruitment &amp; Private Jobs Portal — always redirecting to official sources.</p>
+    <span>© 2026 CareerConnect</span>
+  </footer>
+
+  <!-- JOB DETAILS & OFFICIAL APPLY MODAL -->
+  <div class="modal-backdrop hidden" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="closeDetailModal" aria-label="Close">×</button>
+      <div class="detail-badges" id="detailBadges"></div>
+      <h2 id="detailTitle">Job Title</h2>
+      <p id="detailSubtitle" class="modal-job-name"></p>
+      <div id="detailBody" class="detail-body"></div>
+      <div class="detail-footer" id="detailFooter"></div>
+    </div>
+  </div>
+
+  <!-- AUTH MODAL (SIGN IN / REGISTER) -->
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal">
+      <button class="modal-close" id="closeAuthModal" aria-label="Close">×</button>
+      <div class="eyebrow">CAREERCONNECT ACCOUNT</div>
+      <h2 id="authModalTitle">Sign in</h2>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+      <form id="authForm">
+        <label id="authNameWrap" class="hidden">Full name<input id="authName" placeholder="Your name"></label>
+        <label>Email address<input id="authEmail" type="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="authPassword" type="password" required minlength="6" placeholder="Minimum 6 characters"></label>
+        <button class="btn btn-primary full-btn" type="submit" id="authSubmitBtn">Sign in <span>→</span></button>
+      </form>
+      <small class="form-note">Admin demo: <code>admin@careerconnect.in</code> / <code>admin123</code></small>
+    </div>
+  </div>
+
+  <!-- ADMIN VERIFIED JOB MANAGER MODAL -->
+  <div class="modal-backdrop hidden" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal modal-wide">
+      <button class="modal-close" id="closeAdminModal" aria-label="Close">×</button>
+      <div class="eyebrow">ADMIN DATA &amp; VERIFICATION</div>
+      <h2 id="adminModalTitle">Manage Verified Jobs</h2>
+      <div class="admin-toolbar">
+        <button type="button" class="btn btn-primary" id="syncPrivateBtn">⟳ Sync Live Private Jobs (Public APIs)</button>
+        <span id="syncStatusText" class="sort-label"></span>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-admin-tab="gov">+ Add Govt Vacancy</button>
+        <button type="button" class="auth-tab" data-admin-tab="priv">+ Add Private Job</button>
+        <button type="button" class="auth-tab" data-admin-tab="manage">Manage Listings</button>
+      </div>
+
+      <!-- Add Government Form -->
+      <form id="adminGovForm" class="admin-form">
+        <div class="url-helper">
+          <input id="govInspectUrl" type="url" placeholder="Paste official notification URL to auto-preview title (optional)">
+          <button type="button" class="btn btn-outline-sm" id="govInspectBtn">Preview</button>
+        </div>
+        <div class="form-grid">
+          <label>Job Title *<input name="title" required placeholder="e.g. SSC CHSL Recruitment"></label>
+          <label>Recruiting Organization *<input name="organization" required placeholder="e.g. Staff Selection Commission"></label>
+          <label>Department<input name="department" placeholder="e.g. Ministry of Personnel"></label>
+          <label>Recruitment Category *
+            <select name="recruitment_category" required>
+              <option>Central Government</option><option>State Government</option><option>Railway</option>
+              <option>SSC</option><option>UPSC</option><option>Banking</option><option>Defence</option>
+              <option>Indian Air Force</option><option>Indian Navy</option><option>Indian Army</option>
+              <option>PSU</option><option>Police Recruitment</option><option>Teaching Jobs</option>
+              <option>Government Technical Jobs</option><option>Government Apprenticeships</option>
+            </select>
+          </label>
+          <label>Total Vacancies<input name="total_vacancies" placeholder="e.g. 3,712"></label>
+          <label>Post Name<input name="post_name" placeholder="e.g. LDC, JSA, DEO"></label>
+          <label>Qualification<input name="qualification" placeholder="e.g. 12th Pass / Graduate"></label>
+          <label>Age Limit<input name="age_limit" placeholder="e.g. 18 - 27 years"></label>
+          <label>Start Date<input name="start_date" type="date"></label>
+          <label>Last Date to Apply<input name="last_date" type="date"></label>
+          <label>Application Fee<input name="application_fee" placeholder="e.g. ₹100 / Nil for SC/ST/Women"></label>
+          <label>Selection Process<input name="selection_process" placeholder="e.g. Tier-1 CBT, Tier-2, Skill Test"></label>
+          <label>Salary / Pay Scale<input name="salary_pay_scale" placeholder="e.g. ₹19,900 - ₹63,200"></label>
+          <label>Job Location<input name="location" placeholder="e.g. All India"></label>
+          <label>Official Notification URL *<input name="official_notification_url" type="url" required placeholder="https://..."></label>
+          <label>Official Application URL *<input name="official_apply_url" type="url" required placeholder="https://..."></label>
+          <label>Source Website<input name="source_website" placeholder="e.g. Sarkari Result / Official SSC"></label>
+          <label>Vacancy Status
+            <select name="status"><option>Open</option><option>Closing Soon</option><option>Closed</option></select>
+          </label>
+        </div>
+        <button class="btn btn-primary full-btn" type="submit">Publish Verified Government Vacancy</button>
+      </form>
+
+      <!-- Add Private Form -->
+      <form id="adminPrivForm" class="admin-form hidden">
+        <div class="url-helper">
+          <input id="privInspectUrl" type="url" placeholder="Paste original job posting URL to auto-preview title (optional)">
+          <button type="button" class="btn btn-outline-sm" id="privInspectBtn">Preview</button>
+        </div>
+        <div class="form-grid">
+          <label>Job Title *<input name="title" required placeholder="e.g. Junior Python Developer"></label>
+          <label>Company Name *<input name="company_name" required placeholder="e.g. Zoho / TCS / Startup"></label>
+          <label>Category
+            <select name="category">
+              <option>Software Development</option><option>Data Analyst</option><option>Data Science</option>
+              <option>Artificial Intelligence</option><option>Machine Learning</option><option>Cybersecurity</option>
+              <option>Web Development</option><option>Full Stack Development</option><option>Business Analyst</option>
+              <option>Digital Marketing</option><option>Human Resources</option><option>Finance</option>
+              <option>Engineering</option><option>Freshers Jobs</option>
+            </select>
+          </label>
+          <label>Job Type
+            <select name="job_type"><option>Full-Time</option><option>Part-Time</option><option>Internship</option></select>
+          </label>
+          <label>Work Mode
+            <select name="work_mode"><option>Remote</option><option>Hybrid</option><option>On-Site</option></select>
+          </label>
+          <label>Location<input name="location" placeholder="e.g. Bengaluru / Remote"></label>
+          <label>Required Skills<input name="skills" placeholder="e.g. Python, SQL, React"></label>
+          <label>Qualification<input name="qualification" placeholder="e.g. B.Tech / Graduate"></label>
+          <label>Experience Required<input name="experience_required" placeholder="e.g. Freshers / 0-2 years"></label>
+          <label>Salary / Stipend<input name="salary_stipend" placeholder="e.g. ₹6 LPA / ₹15,000/month"></label>
+          <label>Deadline (Optional)<input name="deadline" type="date"></label>
+          <label>Source Platform
+            <select name="source_platform">
+              <option>Company Career Page</option><option>LinkedIn Jobs</option><option>Internshala</option><option>Unstop</option>
+            </select>
+          </label>
+          <label class="span-2">Original Job Posting URL *<input name="original_posting_url" type="url" required placeholder="https://..."></label>
+          <label class="span-2">Job Description<textarea name="description" rows="2" placeholder="Short summary of the role..."></textarea></label>
+        </div>
+        <button class="btn btn-primary full-btn" type="submit">Publish Verified Private Job</button>
+      </form>
+
+      <!-- Manage Listings -->
+      <div id="adminManagePanel" class="hidden">
+        <div id="adminListings" class="admin-listings"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
